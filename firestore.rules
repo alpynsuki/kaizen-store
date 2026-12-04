@@ -1,9 +1,13 @@
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
     function isAdmin() {
-      return request.auth != null && request.auth.token.email == "GANTI_DENGAN_EMAIL_ADMIN";
+      return request.auth != null
+        && request.auth.token.email == "kalvinindra5@gmail.com";
     }
+
     match /products/{productId} {
       allow read: if true;
       allow create, update, delete: if isAdmin();
